@@ -117,7 +117,7 @@ fun <T : Any> createDefinition(
     module.indexPrimaryType(factory)
 
     // Handle createdAtStart for singletons
-    if (createdAtStart && factoryKind == Kind.Singleton && factory is SingleInstanceFactory<*>) {
+    if ((createdAtStart || module._createdAtStart) && factoryKind == Kind.Singleton && factory is SingleInstanceFactory<*>) {
         module.eagerInstances.add(factory)
     }
 
